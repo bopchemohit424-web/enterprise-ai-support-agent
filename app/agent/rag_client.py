@@ -47,10 +47,13 @@ class InvalidRagQuery(ValueError):
 
 
 def worker_environment() -> dict[str, str]:
-    return {key: value for key, value in os.environ.items() if key.upper() in ENV_KEYS} | {
+    env = {key: value for key, value in os.environ.items() if key.upper() in ENV_KEYS} | {
         "HF_HUB_OFFLINE": "1",
         "HF_HUB_DISABLE_TELEMETRY": "1",
     }
+    if os.environ.get("RELAY_RENDER_DEMO") == "1":
+        env["OPENBLAS_NUM_THREADS"] = "1"
+    return env
 
 
 def worker_launch(command: Sequence[str]) -> tuple[Sequence[str], dict[str, str]]:

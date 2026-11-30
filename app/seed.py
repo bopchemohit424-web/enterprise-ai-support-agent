@@ -12,14 +12,14 @@ from app.db import make_engine
 from app.models import Order, OrderItem, Payment, Shipment, ShipmentEvent, User
 
 
-def seed(db: Session) -> dict[str, str]:
+def seed(db: Session, *, passwords: dict[str, str] | None = None) -> dict[str, str]:
     credentials = {}
     customers = {}
     for name in ("nova", "river"):
         login = f"{name}@example.test"
         user = db.scalar(select(User).where(User.login == login))
         if user is None:
-            password = token_urlsafe(18)
+            password = passwords[login] if passwords is not None else token_urlsafe(18)
             user = User(login=login, password_hash=hash_password(password), role="customer")
             db.add(user)
             db.flush()

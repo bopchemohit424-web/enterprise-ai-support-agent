@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.agent.rag_client import RagWorkerClient
@@ -53,14 +53,23 @@ app.mount("/ui", StaticFiles(directory=WEB_ROOT / "assets"), name="support-ui")
 
 @app.get("/", include_in_schema=False)
 def support_frontend():
-    return FileResponse(WEB_ROOT / "index.html", headers={
+    page = WEB_ROOT / "index.html"
+    headers = {
         "Cache-Control": "no-store",
         "Content-Security-Policy": (
             "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
             "connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         ),
         "X-Content-Type-Options": "nosniff",
-    })
+    }
+    if os.environ.get("RELAY_RENDER_DEMO") == "1":
+        html = page.read_text(encoding="utf-8").replace(
+            "<!-- hosted-demo-notice -->",
+            '<p class="hosted-demo-notice">Hosted demo. Use fictional data only. Orders, sessions, and conversation history reset when the service restarts or sleeps.</p>',
+            1,
+        )
+        return HTMLResponse(html, headers=headers)
+    return FileResponse(page, headers=headers)
 
 
 @app.exception_handler(BusinessError)

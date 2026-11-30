@@ -28,6 +28,7 @@ COPY migrations ./migrations
 COPY policies ./policies
 COPY evaluations ./evaluations
 COPY docker/asgi.py ./relay_container.py
+COPY docker/render_seed.py ./relay_render_seed.py
 COPY --chmod=0555 docker/entrypoint.sh /usr/local/bin/relay-entrypoint
 RUN install -d -m 0700 -o 10001 -g 10001 /data/commerce /data/rag
 USER 10001:10001

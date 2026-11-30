@@ -1,6 +1,7 @@
 """Container startup and readiness around the existing FastAPI application."""
 
-from asyncio import to_thread
+import os
+from asyncio import Lock, to_thread
 from contextlib import asynccontextmanager
 
 from fastapi.responses import JSONResponse
@@ -9,6 +10,19 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.main import app
 
 application_lifespan = app.router.lifespan_context
+
+if os.environ.get("RELAY_RENDER_DEMO") == "1":
+    login_slot = Lock()
+
+    @app.middleware("http")
+    async def limit_concurrent_login(request, call_next):
+        if request.method != "POST" or request.url.path != "/api/v1/auth/token":
+            return await call_next(request)
+        # A single scrypt check uses about 64 MiB. Bound simultaneous checks.
+        if login_slot.locked():
+            return JSONResponse({"detail": "Sign-in is busy. Try again shortly."}, 429, headers={"Retry-After": "2"})
+        async with login_slot:
+            return await call_next(request)
 
 
 def commerce_ready() -> bool:

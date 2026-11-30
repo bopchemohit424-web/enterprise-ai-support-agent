@@ -2,6 +2,8 @@
 
 This setup runs the existing FastAPI website and LangGraph workflow with the offline intent provider and the real CPU ONNX retrieval worker. It uses fictional data and simulated payment operations. The Linux image contains separate API and RAG environments and the pinned public MiniLM files. Compose exposes the website on the Windows loopback interface and uses two Docker-managed volumes outside the source tree.
 
+For the separate disposable hosting mode, see [Render Free setup](RENDER.md).
+
 ## Check the host
 
 Run PowerShell 7 from the repository root on a machine with a running Linux Docker Engine or Docker Desktop in Linux container mode. Docker Desktop installation and WSL setup require separate approval on the project laptop.
