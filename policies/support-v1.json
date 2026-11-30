@@ -1,0 +1,23 @@
+{
+  "policy_id": "support",
+  "version": "support-v1",
+  "title": "Human support and conversation history",
+  "effective_from": "2025-01-01",
+  "effective_until": null,
+  "sections": [
+    {
+      "id": "human-support",
+      "title": "Requesting a human support agent",
+      "search_phrases": [
+        "Speak with a real person about a problem in my chat.",
+        "Send this conversation to a human agent for help."
+      ],
+      "text": "A customer can open a local support ticket from their own conversation and track its case status. A ticket starts open. A staff member can claim it, read the conversation after assignment and resolve the case. Customers can read their own ticket status."
+    },
+    {
+      "id": "history",
+      "title": "Conversation history and access",
+      "text": "Signed-in customers can save messages and retrieve past messages in their own conversations. Other customers cannot access those messages. A staff member can view the transcript through a support ticket assigned to that staff member."
+    }
+  ]
+}

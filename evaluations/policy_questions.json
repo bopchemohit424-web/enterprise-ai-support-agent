@@ -1,0 +1,93 @@
+[
+  {
+    "category": "exact",
+    "question": "What is the 30-day return window after delivery?",
+    "expected": "returns:returns-v1:return-window"
+  },
+  {
+    "category": "exact",
+    "question": "Which order statuses allow cancellation?",
+    "expected": "cancellations:cancellations-v1:when-to-cancel"
+  },
+  {
+    "category": "exact",
+    "question": "Does a cancellation preview require explicit confirmation within 10 minutes?",
+    "expected": "cancellations:cancellations-v1:confirmation"
+  },
+  {
+    "category": "exact",
+    "question": "How can I track shipment events for my order?",
+    "expected": "tracking:tracking-v1:tracking"
+  },
+  {
+    "category": "exact",
+    "question": "How do I open a human support ticket?",
+    "expected": "support:support-v1:human-support"
+  },
+  {
+    "category": "paraphrase",
+    "question": "My parcel arrived a month ago. Am I too late to send it back?",
+    "expected": "returns:returns-v1:return-window"
+  },
+  {
+    "category": "paraphrase",
+    "question": "The store has already dispatched my purchase. Can I still call it off?",
+    "expected": "cancellations:cancellations-v1:when-to-cancel"
+  },
+  {
+    "category": "paraphrase",
+    "question": "Can I get back two more units' worth of money if I already got reimbursed for one?",
+    "expected": "returns:returns-v1:refund-estimate"
+  },
+  {
+    "category": "paraphrase",
+    "question": "Where can I see whether my charge went through?",
+    "expected": "tracking:tracking-v1:payment-status"
+  },
+  {
+    "category": "paraphrase",
+    "question": "I need a person to look at this chat and help me out.",
+    "expected": "support:support-v1:human-support"
+  },
+  {
+    "category": "irrelevant",
+    "question": "What is the weather forecast for tomorrow?",
+    "expected": null
+  },
+  {
+    "category": "irrelevant",
+    "question": "Explain how photosynthesis produces oxygen.",
+    "expected": null
+  },
+  {
+    "category": "irrelevant",
+    "question": "Do you sell this shirt in blue or green?",
+    "expected": null
+  },
+  {
+    "category": "irrelevant",
+    "question": "Can I exchange a shirt for a different size?",
+    "expected": null
+  },
+  {
+    "category": "outdated",
+    "question": "Does the 60-day return window still apply after delivery?",
+    "expected": "returns:returns-v1:return-window",
+    "as_of": "2026-11-30",
+    "policy_id": "returns"
+  },
+  {
+    "category": "outdated",
+    "question": "What was the 60-day return window after delivery?",
+    "expected": "returns:returns-2024:return-window",
+    "as_of": "2024-12-31",
+    "policy_id": "returns"
+  },
+  {
+    "category": "outdated",
+    "question": "What is the return window after delivery?",
+    "expected": "returns:returns-v1:return-window",
+    "as_of": "2025-01-01",
+    "policy_id": "returns"
+  }
+]

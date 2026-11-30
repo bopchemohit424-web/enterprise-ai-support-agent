@@ -1,0 +1,28 @@
+{
+  "policy_id": "cancellations",
+  "version": "cancellations-v1",
+  "title": "Order cancellation",
+  "effective_from": "2025-01-01",
+  "effective_until": null,
+  "sections": [
+    {
+      "id": "when-to-cancel",
+      "title": "Orders that can be cancelled",
+      "search_phrases": [
+        "Can I stop an order after it has been dispatched?",
+        "Call off a purchase before it leaves the warehouse."
+      ],
+      "text": "A customer can cancel their own order while it is placed or processing. An order that has already shipped or been delivered cannot be cancelled. Conflicting fulfillment information, such as an in-transit shipment on a processing order, blocks cancellation."
+    },
+    {
+      "id": "confirmation",
+      "title": "Preview and explicit confirmation",
+      "text": "The cancellation preview shows the eligible order and the expected payment effect. Explicit customer confirmation is required within 10 minutes. On confirmation the system checks ownership, order status, fulfillment evidence and payment details again. If the order or payment effect changed, request a fresh preview. Repeating a successful confirmation returns the recorded result without another cancellation."
+    },
+    {
+      "id": "payment-effects",
+      "title": "Simulated void or refund",
+      "text": "Cancelling an eligible order with a pending payment records a simulated void. A captured payment records a simulated refund. A failed or unrecorded payment needs no adjustment. Conflicting payment records block cancellation. All payment effects are simulated."
+    }
+  ]
+}

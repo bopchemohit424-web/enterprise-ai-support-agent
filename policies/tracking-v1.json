@@ -1,0 +1,23 @@
+{
+  "policy_id": "tracking",
+  "version": "tracking-v1",
+  "title": "Order tracking and payment status",
+  "effective_from": "2025-01-01",
+  "effective_until": null,
+  "sections": [
+    {
+      "id": "tracking",
+      "title": "Shipment tracking and delivery events",
+      "text": "Signed-in customers can track their own order using its order reference. Tracking shows the recorded order status, last recorded time, and shipment history. A shipment can show a label created, in transit or delivered event. An order may have no shipment record yet."
+    },
+    {
+      "id": "payment-status",
+      "title": "Checking payment status",
+      "search_phrases": [
+        "Did my card transaction go through?",
+        "Find out whether a charge has cleared."
+      ],
+      "text": "Signed-in customers can check the recorded payment status for their own order. Payment attempts can be pending, captured, failed or unrecorded. After a successful cancellation the effective payment status can be voided or refunded. The latest payment attempt remains visible as the original recorded attempt."
+    }
+  ]
+}

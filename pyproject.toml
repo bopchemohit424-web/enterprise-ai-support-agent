@@ -1,0 +1,25 @@
+[project]
+name = "enterprise-ai-support-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "fastapi>=0.165,<1",
+    "uvicorn>=0.35,<1",
+    "SQLAlchemy>=2.0.44,<2.1",
+    "alembic>=1.17,<2",
+    "pydantic>=2,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10", "httpx>=0.28,<1"]
+chat = ["langgraph==1.2.24"]
+groq = ["groq==1.7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["web/index.html", "web/assets/*.css", "web/assets/*.mjs"]

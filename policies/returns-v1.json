@@ -1,0 +1,33 @@
+{
+  "policy_id": "returns",
+  "version": "returns-v1",
+  "title": "Return and refund eligibility",
+  "effective_from": "2025-01-01",
+  "effective_until": null,
+  "sections": [
+    {
+      "id": "return-window",
+      "title": "30-day return window",
+      "text": "Eligible items can be returned within 30 days of the recorded delivery event. The limit is inclusive: exactly 30 days after delivery qualifies, and a request one second later is outside the window. Time is measured in UTC seconds. An order that has not been delivered is ineligible. A missing or contradictory delivery record goes to human review."
+    },
+    {
+      "id": "excluded-items",
+      "title": "Product exclusions and quantities",
+      "text": "Items marked as return-excluded on the purchase record are ineligible. Request a positive whole number of units. The quantity cannot exceed the number originally purchased minus units already refunded. The eligibility check applies to one line item at a time."
+    },
+    {
+      "id": "refund-estimate",
+      "title": "Captured payments and partial refund estimates",
+      "search_phrases": [
+        "Get more money back after already being reimbursed for part of a purchase.",
+        "Work out how much is left to refund from a card payment."
+      ],
+      "text": "Eligibility requires a captured payment. A known failed or pending payment without a capture is ineligible. Missing, conflicting or unreconciled payments and refund records go to human review. The estimate allocates the item's paid amount in integer cents, subtracts the share already refunded and checks the remaining captured balance. The eligibility check does not issue a return or refund or reserve any money."
+    },
+    {
+      "id": "review",
+      "title": "Missing evidence and split shipments",
+      "text": "The support team reviews missing or conflicting delivery, payment or refund records. Orders with ambiguous split shipments need review because the prototype records tracking at the order level. A review result opens a local support ticket for the associated conversation."
+    }
+  ]
+}

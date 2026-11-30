@@ -1,0 +1,14 @@
+{
+  "policy_id": "returns",
+  "version": "returns-2024",
+  "title": "Archived return and refund eligibility",
+  "effective_from": "2024-01-01",
+  "effective_until": "2025-01-01",
+  "sections": [
+    {
+      "id": "return-window",
+      "title": "Historical 60-day return window",
+      "text": "Under the 2024 return policy, eligible items could be returned within 60 days of recorded delivery. This policy was superseded on January 1, 2025. This section is retained only for historical policy lookup."
+    }
+  ]
+}

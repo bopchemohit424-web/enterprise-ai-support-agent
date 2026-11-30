@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relay customer support workspace">
+  <title>Relay | Customer Support</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script type="module" src="/ui/app.mjs"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="/" aria-label="Relay Support home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Relay<small>Customer support</small></span>
+      </a>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New conversation</button>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-button active" type="button" id="chat-nav" aria-current="page">
+        <span class="icon icon-chat" aria-hidden="true"></span> Support chat
+      </button>
+      <section class="sidebar-history" aria-labelledby="history-label">
+        <p class="nav-label" id="history-label">CONVERSATION HISTORY</p>
+        <p class="history-placeholder" id="history-placeholder">Sign in to view your conversations.</p>
+        <ul id="history" class="history-list"></ul>
+        <button class="history-more" id="history-more" type="button" hidden>Show more conversations</button>
+      </section>
+      <div class="side-footer">
+        <span class="footer-mark" aria-hidden="true"><span class="icon icon-shield"></span></span>
+        <div><strong>Customer workspace</strong><small>Local prototype</small></div>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="breadcrumbs">
+        <button type="button" class="menu-button" id="toggle-menu" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle conversation navigation">☰</button>
+        <span class="breadcrumb-parent">Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Support chat</strong>
+      </div>
+      <div class="session-control">
+        <span id="session-indicator" class="session-indicator"><i></i><span>Signed out</span></span>
+        <button id="sign-out" class="outline-button" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <div class="main-inner">
+        <section class="welcome" id="welcome">
+          <div class="welcome-hero">
+            <div class="hero-decoration" aria-hidden="true"><span></span><span></span><span></span><i></i><b>✦</b></div>
+            <div class="hero-content">
+              <span class="hero-icon" aria-hidden="true">✦</span>
+              <h1>How can we help?</h1>
+              <p>Track an order, verify a payment, or find answers to your support questions.</p>
+            </div>
+          </div>
+          <div class="quick-header"><h2>Start with a question</h2><span>Choose a topic</span></div>
+          <div class="suggestions" aria-label="Suggested questions">
+            <button class="suggestion" type="button" data-prompt="Track order ">
+              <span class="tile-icon"><span class="icon icon-box" aria-hidden="true"></span></span>
+              <span><strong>Track an order</strong><small>Check shipment status</small></span><span class="tile-end" aria-hidden="true">+</span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="Check payment for order ">
+              <span class="tile-icon"><span class="icon icon-card" aria-hidden="true"></span></span>
+              <span><strong>Check a payment</strong><small>Verify payment status</small></span><span class="tile-end" aria-hidden="true">+</span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="Check return eligibility for order ">
+              <span class="tile-icon"><span class="icon icon-return" aria-hidden="true">↶</span></span>
+              <span><strong>Return eligibility</strong><small>Review refund eligibility</small></span><span class="tile-end" aria-hidden="true">+</span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="What is the return policy?">
+              <span class="tile-icon"><span class="icon icon-doc" aria-hidden="true"></span></span>
+              <span><strong>Explore policies</strong><small>Find cited policy answers</small></span><span class="tile-end" aria-hidden="true">+</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="conversation" id="conversation" aria-labelledby="conversation-title" hidden>
+          <div class="conversation-head"><div>
+            <span class="tile-icon" aria-hidden="true">✦</span>
+            <div><h1 id="conversation-title">Support conversation</h1><p id="conversation-date"></p></div>
+          </div></div>
+          <div class="thread" id="thread" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        </section>
+
+        <div class="composer-area">
+          <div id="notice" class="notice" role="status" hidden>
+            <span id="notice-text"></span><button id="retry" class="outline-button" type="button" hidden>Retry</button>
+          </div>
+          <form class="composer" id="composer">
+            <label class="visually-hidden" for="message">Your message</label>
+            <textarea id="message" name="message" placeholder="Ask a support question…" rows="2" maxlength="1000" required></textarea>
+            <div class="composer-controls">
+              <span id="composer-hint">Sign in to send a message</span>
+              <button type="submit" id="send" class="primary-button">Send <span aria-hidden="true">✦</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <aside class="right-rail" aria-label="Account and chat details">
+      <div class="rail-heading"><span class="icon icon-sliders" aria-hidden="true"></span><h2 id="rail-title">Workspace details</h2></div>
+      <div class="rail-body">
+        <section class="account" id="account">
+          <span class="tile-icon"><span class="icon icon-lock" aria-hidden="true"></span></span>
+          <h2>Sign in</h2>
+          <p>Access your orders and support conversations.</p>
+          <form id="login">
+            <label for="login-name">Email address</label>
+            <input id="login-name" name="login" type="email" autocomplete="username" placeholder="you@example.test" maxlength="254" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="256" required>
+            <p class="login-error" id="login-error" role="alert" hidden></p>
+            <button id="login-submit" class="primary-button" type="submit">Sign in</button>
+          </form>
+        </section>
+        <section id="details" class="details" hidden aria-labelledby="details-title">
+          <h2 id="details-title">Conversation details</h2>
+          <p id="details-empty">Order details and citations appear here when available.</p>
+          <div id="detail-cards"></div>
+        </section>
+        <div class="rail-note">
+          <span class="icon icon-shield" aria-hidden="true"></span>
+          <div><strong>Private by design</strong><p>Your account only shows your own orders and conversations.</p></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="confirmation" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dialog-heading"><h2 id="confirm-title">Confirm cancellation</h2><button value="close" aria-label="Close confirmation" class="close-button">×</button></div>
+      <p id="confirm-summary"></p>
+      <p class="dialog-note">This changes the order and applies the simulated payment adjustment shown above.</p>
+      <div class="dialog-actions">
+        <button class="outline-button" value="close">Keep order</button>
+        <button class="danger-button" value="confirm" id="confirm-action">Confirm cancellation</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
