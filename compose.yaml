@@ -1,0 +1,43 @@
+name: relay-local-docker
+
+x-relay: &relay
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: ${RELAY_DOCKER_MEMORY:-4g}
+  cpus: 2
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777
+  volumes:
+    - commerce:/data/commerce
+    - retrieval:/data/rag
+  logging:
+    driver: local
+
+services:
+  relay:
+    <<: *relay
+    build:
+      context: .
+      target: relay
+    ports:
+      - "127.0.0.1:${RELAY_DOCKER_PORT:-8000}:8000"
+    healthcheck:
+      test: [CMD, /opt/api/bin/python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 65s
+    stop_grace_period: 20s
+  verify:
+    <<: *relay
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    command: [verify]
+
+volumes:
+  commerce:
+  retrieval:

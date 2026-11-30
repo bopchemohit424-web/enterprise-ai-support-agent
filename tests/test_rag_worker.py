@@ -1,8 +1,10 @@
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from io import BytesIO
+from pathlib import Path
 from time import monotonic, sleep
 from uuid import uuid4
 
@@ -11,6 +13,31 @@ import pytest
 from app.agent.rag_client import InvalidRagQuery, RagBusy, RagTimeout, RagUnavailable, RagWorkerClient
 from app.rag.protocol import MAX_FRAME, Query, SearchRequest, Shutdown, encode_frame
 from app.rag.worker import serve
+
+
+@pytest.mark.parametrize("configured", [False, True])
+def test_worker_settings_preserve_virtual_environment_executable(tmp_path, monkeypatch, configured):
+    class Recorder(RagWorkerClient):
+        def __init__(self, command, *, backend):
+            self.command = command
+
+    monkeypatch.setenv("SUPPORT_RAG_DIR", str(tmp_path))
+    scripts = Path("Scripts/python.exe") if os.name == "nt" else Path("bin/python")
+    interpreter = tmp_path / ("custom" if configured else "venv") / scripts
+    if configured:
+        monkeypatch.setenv("SUPPORT_RAG_PYTHON", str(interpreter))
+    else:
+        monkeypatch.delenv("SUPPORT_RAG_PYTHON", raising=False)
+
+    original_resolve = Path.resolve
+
+    def resolve_with_venv_link(path, *args, **kwargs):
+        if path == interpreter:
+            return tmp_path / "system-python"
+        return original_resolve(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "resolve", resolve_with_venv_link)
+    assert Recorder.from_settings().command[0] == str(interpreter)
 
 
 def test_worker_loads_once_uses_filters_and_rejects_malformed_input():

@@ -55,9 +55,11 @@ def worker_environment() -> dict[str, str]:
 
 def worker_launch(command: Sequence[str]) -> tuple[Sequence[str], dict[str, str]]:
     env = worker_environment()
+    if os.name != "nt":
+        return command, env
     executable = Path(command[0]).resolve()
     config = executable.parent.parent / "pyvenv.cfg"
-    if os.name != "nt" or executable.parent.name.casefold() != "scripts" or not config.is_file():
+    if executable.parent.name.casefold() != "scripts" or not config.is_file():
         return command, env
 
     # A Windows venv python.exe redirects to another process. Launch the actual
@@ -199,7 +201,9 @@ class RagWorkerClient:
         scripts = Path("Scripts/python.exe") if os.name == "nt" else Path("bin/python")
         root = runtime_root()
         default = root / "venv" / scripts
-        interpreter = Path(os.environ.get("SUPPORT_RAG_PYTHON", default)).expanduser().resolve()
+        # On POSIX the venv executable is often a symlink to the base Python.
+        # Launch it through the venv path so Python finds that venv's pyvenv.cfg.
+        interpreter = Path(os.environ.get("SUPPORT_RAG_PYTHON", default)).expanduser().absolute()
         backend = selected_backend()
         if "SUPPORT_RAG_BACKEND" not in os.environ and (backend_root(root, "onnx") / "active-index").is_file():
             backend = "onnx"

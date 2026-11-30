@@ -34,6 +34,8 @@ The retrieval worker runs in a separate Python environment with ChromaDB, ONNX R
 
 ## Quick start on Windows
 
+The separate [local Docker guide](docker/README.md) describes the offline Linux container and verification steps.
+
 The reference setup uses **Windows x64, Python 3.14.4, and PowerShell 7**. Run each block from the repository root. The first install uses PyPI, and the initial model download from Hugging Face is about 90 MB. Offline chat and retrieval run locally after setup.
 
 ### 1. Install the API and seed the demo
